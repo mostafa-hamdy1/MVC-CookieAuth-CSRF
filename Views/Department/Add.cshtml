@@ -1,0 +1,11 @@
+﻿@model Department
+
+<h2>Add New Department</h2>
+
+<form asp-controller="Department" asp-action="Add" method="post">
+    <partial name="_DepartmentForm" model="Model" />
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

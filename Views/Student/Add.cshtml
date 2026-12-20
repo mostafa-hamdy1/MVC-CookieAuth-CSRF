@@ -1,0 +1,11 @@
+﻿@model StudentAddViewModel
+
+<h2>Add New Student</h2>
+
+<form asp-controller="Student" asp-action="Add" method="post">
+    <partial name="_StudentForm" model="Model" />
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

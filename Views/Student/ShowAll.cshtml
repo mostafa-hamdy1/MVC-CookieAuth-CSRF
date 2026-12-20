@@ -1,0 +1,35 @@
+@model StudentListViewModel
+
+<h1>All Students</h1>
+
+<a asp-controller="Student" asp-action="Add" class="btn btn-success mb-3">Add New Student</a>
+
+<div class="mb-3">
+	<label for="departmentFilter" class="form-label">Filter by Department</label>
+	<select id="departmentFilter" class="form-select">
+		<option value="0">All</option>
+		@foreach (var department in Model.Departments)
+		{
+			<option value="@department.Id">@department.Name</option>
+		}
+	</select>
+</div>
+
+<div id="studentsTable">
+	<partial name="_StudentsTable" model="Model.Students" />
+</div>
+
+@section Scripts {
+	<script>
+		$(function () {
+			$('#departmentFilter').on('change', function () {
+				const departmentId = $(this).val();
+
+				$.get('@Url.Action("GetByDepartment", "Student")', { departmentId: departmentId })
+					.done(function (tableHtml) {
+						$('#studentsTable').html(tableHtml);
+					});
+			});
+		});
+	</script>
+}

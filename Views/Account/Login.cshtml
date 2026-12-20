@@ -1,0 +1,50 @@
+@model LoginViewModel
+
+@{
+	// Use the supplied return URL when redisplaying the login form.
+	var returnUrl = ViewData["ReturnUrl"] as string;
+}
+
+@* Identify the page for the user. *@
+<h2>Login</h2>
+
+<div class="alert alert-info" role="alert">
+	Demo account: Username: admin | Password: Admin@123
+</div>
+
+@* Display model-level authentication errors. *@
+<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+@* The form tag helper generates the antiforgery token for the POST. *@
+<form asp-controller="Account" asp-action="Login" method="post" class="col-md-6">
+	@* Preserve a safe destination after successful authentication. *@
+	<input type="hidden" name="returnUrl" value="@returnUrl" />
+
+	@* Collect the demo username. *@
+	<div class="mb-3">
+		<label asp-for="UserName" class="form-label"></label>
+		<input asp-for="UserName" class="form-control" autocomplete="username" />
+		<span asp-validation-for="UserName" class="text-danger"></span>
+	</div>
+
+	@* Collect the demo password without displaying it as plain text. *@
+	<div class="mb-3">
+		<label asp-for="Password" class="form-label"></label>
+		<input asp-for="Password" class="form-control" autocomplete="current-password" />
+		<span asp-validation-for="Password" class="text-danger"></span>
+	</div>
+
+	@* Let the user choose whether the authentication cookie persists. *@
+	<div class="form-check mb-3">
+		<input asp-for="RememberMe" class="form-check-input" />
+		<label asp-for="RememberMe" class="form-check-label">Remember me</label>
+	</div>
+
+	@* Submit the credentials to the login POST action. *@
+	<button type="submit" class="btn btn-primary">Login</button>
+</form>
+
+@section Scripts {
+	@* Enable client-side validation for the login fields. *@
+	<partial name="_ValidationScriptsPartial" />
+}
